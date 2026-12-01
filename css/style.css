@@ -281,7 +281,7 @@ code {
     content: "?";
     position: absolute;
     right: max(-2rem, calc((100% - var(--wrap)) / 2 - 3rem));
-    bottom: -0.3em;
+    bottom: -0.2em;
     font-family: var(--font-display);
     font-size: clamp(18rem, 46vw, 40rem);
     font-weight: 800;
@@ -290,6 +290,8 @@ code {
     opacity: 0.2;
     pointer-events: none;
     user-select: none;
+    transform: rotate(10deg);
+    transform-origin: center;
   }
 
   & h1 {
@@ -694,6 +696,7 @@ figcaption {
   width: 100%;
   margin-top: 3.5rem;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 1rem;
   line-height: 1.5;
 
@@ -711,6 +714,7 @@ figcaption {
     padding: 0.95rem 1rem;
     text-align: left;
     vertical-align: top;
+    overflow-wrap: anywhere;
   }
 
   & thead th {
@@ -734,14 +738,12 @@ figcaption {
     color: var(--ink);
     font-family: var(--font-display);
     font-weight: 650;
-    white-space: nowrap;
   }
 
   & td:nth-child(3) {
     font-family: var(--font-display);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
 }
 
@@ -876,7 +878,78 @@ footer {
 
   #tableau-recapitulatif {
     display: block;
-    overflow-x: auto;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+
+    & caption {
+      font-size: 1.2rem;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    & thead {
+      display: none;
+    }
+
+    & tbody {
+      display: grid;
+      gap: 1rem;
+    }
+
+    & tbody tr {
+      display: block;
+      padding: 0.8rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    & tbody tr:hover {
+      background: var(--surface);
+    }
+
+    & tbody th {
+      display: block;
+      width: 100%;
+      padding: 0.25rem 0 0.7rem;
+      font-size: 1.05rem;
+      white-space: normal;
+    }
+
+    & tbody td {
+      display: block;
+      width: 100%;
+      padding: 0.6rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      white-space: normal;
+    }
+
+    & tbody td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    & tbody td.poids::before {
+      content: attr(data-label);
+      display: block;
+      width: auto;
+      height: auto;
+      margin: 0 0 0.2rem;
+      border-radius: 0;
+      background: none;
+      color: var(--muted);
+    }
   }
 }
 
