@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Qu'est-ce qui fait vendre un jeu vidéo ?</title>
+    <meta name="description" content="Site d'analyse de données sur les jeux vidéos entre 1980 et 2016."/>
+    <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="fonts/source-serif-4-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script type="module" src="js/script.js"></script>
+    <script type="module" src="js/bigViewDiag.js"></script>
+  </head>
+  <body>
+    <nav id="navigation" aria-label="Sommaire">
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#evolution-marche">Évolution</a></li>
+        <li><a href="#genres">Genres</a></li>
+        <li><a href="#plateformes">Plateformes</a></li>
+        <li><a href="#regions">Régions</a></li>
+        <li><a href="#editeurs">Éditeurs</a></li>
+        <li><a href="#hits">Hits</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </nav>
+
+    <header id="accueil">
+      <h1>Qu'est-ce qui fait vendre un jeu vidéo ?</h1>
+      <p>Une exploration de plus de 16 000 jeux, des années 1980 à 2016.</p>
+      <a id="bouton-lecture" href="#introduction">Commencer la lecture</a>
+    </header>
+
+    <main>
+      <section id="introduction">
+        <h2 class="reveal">1. Introduction : la question et les données</h2>
+
+        <div id="intro-texte" class="reveal">
+          <p>Genre, console, éditeur, pays, date de sortie… Qu'est-ce qui fait qu'un jeu se vend à des millions d'exemplaires, alors qu'un autre passe complètement inaperçu ? C'est la question que ce site explore, données à l'appui.</p>
+          <p>Les chiffres viennent d'un jeu de données public sur <a href="https://www.kaggle.com/" target="_blank" rel="noopener">Kaggle</a> (<em>Video Game Sales</em>) : plus de 16 000 jeux et leurs ventes par région, des <strong>années 1980 jusqu'à environ 2016</strong>.</p>
+          <p>Ici, une « vente » est une <strong>unité vendue, comptée en millions</strong>, et non un chiffre d'affaires. Un jeu à 70 € et un jeu à 20 € pèsent donc autant l'un que l'autre.</p>
+        </div>
+
+        <div id="chiffres-cles" class="reveal">
+          <h3>Les chiffres clés</h3>
+          <ul>
+            <li>
+              <span id="kpi-jeux">16 598</span>
+              <span>jeux référencés</span>
+            </li>
+            <li>
+              <span id="kpi-ventes">8,92 Md</span>
+              <span>d'unités vendues dans le monde (8 920 millions)</span>
+            </li>
+            <li>
+              <span id="kpi-plateformes">31</span>
+              <span>plateformes</span>
+            </li>
+            <li>
+              <span id="kpi-editeurs">577</span>
+              <span>éditeurs</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside id="note-methode" class="reveal">
+          <h3>Note de méthode</h3>
+          <ul>
+            <li>La colonne <strong>Year</strong> a des valeurs manquantes : 271 jeux (environ 1,6 %) n'ont pas d'année. Ils sont écartés des analyses dans le temps, mais gardés partout ailleurs.</li>
+            <li><strong>Les dernières années sont incomplètes</strong> : les données s'arrêtent vers 2016, avec quelques lignes isolées en 2017 ou 2020. Une baisse en fin de période ne veut donc pas forcément dire que le marché s'effondre.</li>
+            <li>Les ventes numériques (téléchargements, jeux mobiles) ne sont pas incluses.</li>
+            <li>L'éditeur est absent pour 58 jeux et noté « Unknown » pour 203 autres. Ces derniers ne sont pas comptés dans les 577 éditeurs.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="evolution-marche">
+        <h2 class="reveal">2. L'évolution du marché dans le temps</h2>
+
+        <p class="reveal">Voyons comment les ventes et les sorties évoluent d'une année à l'autre. Seules les années 1980 à 2016 sont montrées : les jeux sans année et les 4 jeux de 2017 ou 2020 sont laissés de côté.</p>
+
+        <div class="container-figures">
+          <figure class="reveal" id="figure-ventes-par-annee">
+            <div id="chart-sales-by-year"></div>
+            <figcaption>Diagramme 1 : ventes mondiales (en millions d'unités) selon l'année de sortie. L'année 2016, grisée, est incomplète.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-jeux-par-annee">
+            <div id="chart-games-by-year"></div>
+            <figcaption>Diagramme 2 : nombre de jeux sortis par année. L'année 2016, grisée, est incomplète.</figcaption>
+          </figure>
+        </div>
+
+        <div id="evolution-texte" class="reveal">
+          <h3>Une croissance qui démarre au milieu des années 1990</h3>
+          <p>Jusqu'en 1994, le marché reste petit : jamais plus de 80 millions d'unités par an. Puis tout s'accélère. On passe de 88 millions en 1995 à 199 millions en 1996, et la barre des 400 millions est franchie en 2004. Le nombre de sorties suit le même chemin, avec plus de 200 jeux par an dès 1995.</p>
+
+          <h3>Un pic à la fin des années 2000</h3>
+          <p>Le sommet arrive en 2008, avec 679 millions d'unités vendues. Les sorties atteignent leur maximum un an plus tard, en 2009, avec 1 431 jeux. De 2007 à 2010, les ventes dépassent chaque année les 600 millions.</p>
+
+          <h3>Un déclin apparent, mais à lire avec prudence</h3>
+          <p>Ensuite, les courbes plongent : 516 millions en 2011, 264 millions en 2015, seulement 71 millions en 2016. Mais attention, cette chute est trompeuse. Le nombre de jeux passe de 1 139 en 2011 à 657 en 2012, soit plus de 40 % en moins en un an : c'est trop brutal pour être un simple effondrement du marché.</p>
+          <p>Une partie du déclin vient des données elles-mêmes : 2016 n'est pas terminée, et les ventes numériques, de plus en plus importantes à cette époque, ne sont pas comptées. Ces courbes montrent ce que contient la base, pas tout le marché.</p>
+        </div>
+      </section>
+
+      <section id="genres">
+        <h2 class="reveal">3. Les genres : lesquels vendent le plus ?</h2>
+
+        <p class="reveal">On compare ici les 12 genres de la base, avec tous les jeux, même ceux dont l'année est inconnue. Rappel : ce sont des unités vendues, pas des bénéfices.</p>
+
+        <div class="container-figures">
+          <figure class="reveal" id="figure-ventes-par-genre">
+            <div id="chart-sales-by-genre"></div>
+            <figcaption>Diagramme 3 : ventes mondiales totales (en millions d'unités) par genre, du plus vendeur au moins vendeur.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-moyenne-par-genre">
+            <div id="chart-average-by-genre"></div>
+            <figcaption>Diagramme 4 : vente moyenne par jeu (en millions d'unités) pour chaque genre.</figcaption>
+          </figure>
+        </div>
+
+        <div id="genres-texte" class="reveal">
+          <h3>Le volume total : l'Action en tête</h3>
+          <p>Avec 1 751 millions d'unités, l'Action vend le plus au total : près de 20 % des ventes mondiales. Les Sports (1 331 millions) et les jeux de tir, ou Shooter (1 037 millions), complètent le podium. En bas du classement, la Stratégie (175 millions), l'Aventure et le Puzzle (environ 240 millions chacun) pèsent peu.</p>
+
+          <h3>La vente moyenne par jeu : un autre classement</h3>
+          <p>Si l'on regarde jeu par jeu, l'ordre change. Les jeux de plateforme (Platform) se vendent en moyenne à 0,94 million d'exemplaires, devant les Shooter (0,79) et les jeux de rôle (0,62). L'Action tombe à 0,53 million, au 7e rang sur 12. Elle compte pourtant 3 316 jeux, près de quatre fois plus que la plateforme (886) : son score vient surtout du nombre de titres, pas de la force de chacun.</p>
+
+          <h3>Être très représenté ne veut pas dire mieux se vendre</h3>
+          <p>L'Aventure montre l'inverse : 1 286 jeux, mais seulement 0,19 million d'unités par jeu, la moyenne la plus basse. Un genre très présent n'est donc pas forcément celui où chaque jeu se vend le mieux. Et ces moyennes sont parfois gonflées par quelques gros succès : on y revient dans la section sur les hits.</p>
+        </div>
+      </section>
+
+      <section id="plateformes">
+        <h2 class="reveal">4. Les plateformes : l'effet console</h2>
+
+        <p class="reveal">Sur quelles consoles les jeux se vendent-ils ? Le diagramme 5 montre les 12 premières plateformes sur 31. Le diagramme 6 suit les 8 premières année après année, pour les jeux dont on connaît l'année de sortie.</p>
+
+        <div class="container-figures">
+          <figure class="reveal" id="figure-ventes-par-plateforme">
+            <div id="chart-sales-by-platform"></div>
+            <figcaption>Diagramme 5 : ventes mondiales totales (en millions d'unités) des 12 plateformes les plus vendeuses.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-cycle-de-vie-plateformes">
+            <div id="chart-platforms-by-year"></div>
+            <figcaption>Diagramme 6 : ventes mondiales par année de sortie des jeux, pour les 8 plateformes les plus vendeuses, empilées. Les plateformes sont classées selon l'année de leur pic de ventes, de la plus ancienne à la plus récente.</figcaption>
+          </figure>
+        </div>
+
+        <div id="plateformes-texte" class="reveal">
+          <h3>Une poignée de consoles concentre le marché</h3>
+          <p>La PlayStation 2 est la plateforme sur laquelle on a le plus joué : 1 256 millions d'unités, soit 14 % du total. Elle devance la Xbox 360 (980 millions), la PlayStation 3 (958), la Wii (927) et la DS (823). Ces cinq-là font 55 % des ventes, et la PlayStation d'origine (731 millions) porte le total à près de 64 %. Quant à la PS4, sortie en 2013, elle est déjà neuvième alors que les données s'arrêtent vers 2016.</p>
+
+          <h3>Chaque console a son cycle de vie</h3>
+          <p>Le diagramme 6 ressemble à une succession de vagues. La PlayStation règne sur la fin des années 1990 (pic de 170 millions en 1998), puis s'efface devant la PlayStation 2, qui culmine à 212 millions en 2004. La DS (149 millions en 2007) et la Wii (210 millions en 2009) prennent le relais, puis la Xbox 360 (171 millions en 2010) et la PlayStation 3 (159 millions en 2011). Une console domine une génération, puis laisse la place à la suivante.</p>
+
+          <h3>Le moment et la console comptent</h3>
+          <p>Sortir sur la PlayStation 2 en 2004 ou sur la DS en 2013, ce n'est pas du tout la même chance de toucher un large public. Le succès d'un jeu dépend donc aussi du moment et de la console sur laquelle il sort. Petite précision : les ventes sont rattachées à l'année de sortie du jeu, pas à l'année où elles ont eu lieu. Le recul des vieilles consoles reflète en partie l'arrêt des nouveaux jeux.</p>
+        </div>
+      </section>
+
+      <section id="regions">
+        <h2 class="reveal">5. Les régions : on ne joue pas partout pareil</h2>
+
+        <p class="reveal">On compare ici les quatre zones de la base : Amérique du Nord, Europe, Japon et « Autres » (le reste du monde). Les parts sont calculées sur la somme des quatre, très proche du total mondial.</p>
+
+        <div class="container-figures">
+          <figure class="reveal" id="figure-ventes-par-region">
+            <div id="chart-sales-by-region"></div>
+            <figcaption>Diagramme 7 : part de chaque région dans les ventes mondiales de jeux vidéo.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-genre-par-region">
+            <div id="chart-genre-by-region"></div>
+            <figcaption>Diagramme 8 : dans chaque région, part des ventes revenant à chaque genre. Chaque colonne totalise 100 %. Plus la case est foncée, plus le genre pèse dans la région.</figcaption>
+          </figure>
+        </div>
+
+        <div id="regions-texte" class="reveal">
+          <h3>L'Amérique du Nord pèse presque la moitié du marché</h3>
+          <p>L'Amérique du Nord représente 49 % des ventes (4 393 millions d'unités), devant l'Europe (27 %, 2 434 millions). Le Japon pèse 14,5 % (1 291 millions) et le reste du monde 9 % (798 millions). L'Amérique du Nord vend donc près de deux fois plus que l'Europe.</p>
+
+          <h3>Le Japon a ses propres goûts</h3>
+          <p>Le diagramme 8 le montre bien : le Japon fait cavalier seul. Les jeux de rôle (Role-Playing) y font 27 % des ventes, contre 7 à 8 % ailleurs. C'est le premier genre du pays, alors que l'Action est en tête partout ailleurs (20 % en Amérique du Nord, 22 % en Europe, 24 % dans le reste du monde).</p>
+          <p>À l'inverse, les jeux de tir (Shooter) ne pèsent que 3 % au Japon, contre 13 % dans les trois autres zones, et l'Action y tombe à 12 %. Les combats (7 %), l'aventure, le puzzle et la stratégie (4 % chacun) y comptent en revanche davantage.</p>
+
+          <h3>Un jeu n'a pas les mêmes chances partout</h3>
+          <p>La région change donc ce qui se vend. Un jeu de tir peut viser l'Amérique du Nord et l'Europe, mais il trouvera peu de public au Japon, où les jeux de rôle dominent. À noter : ces parts décrivent la répartition des ventes dans chaque région, pas le nombre de jeux vendus par habitant.</p>
+        </div>
+      </section>
+
+      <section id="editeurs">
+        <h2 class="reveal">6. Les éditeurs : le poids des grands noms</h2>
+
+        <p class="reveal">Place aux éditeurs, les entreprises qui publient les jeux. Les jeux sans éditeur (58) ou « Unknown » (203) sont écartés. Le diagramme 10 ne garde que les éditeurs ayant publié au moins 30 jeux, pour qu'une moyenne sur très peu de titres ne fausse pas la lecture.</p>
+
+        <div class="container-figures">
+          <figure class="reveal" id="figure-ventes-par-editeur">
+            <div id="chart-sales-by-publisher"></div>
+            <figcaption>Diagramme 9 : ventes mondiales totales (en millions d'unités) des 10 éditeurs les plus vendeurs.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-editeurs-nuage">
+            <div id="chart-publishers-scatter"></div>
+            <figcaption>Diagramme 10 : nombre de jeux publiés et vente moyenne par jeu, pour les éditeurs ayant publié au moins 30 jeux. Les 10 éditeurs du diagramme 9 sont en rouge et nommés. Passez la souris sur un point bleu pour voir son nom.</figcaption>
+          </figure>
+        </div>
+
+        <div id="editeurs-texte" class="reveal">
+          <h3>Dix éditeurs réalisent 70 % des ventes</h3>
+          <p>Le marché est très concentré. Nintendo est en tête avec 1 787 millions d'unités, soit 20 % des ventes mondiales, devant Electronic Arts (1 110 millions, 12 %), Activision (727 millions) et Sony Computer Entertainment (608 millions). À eux dix, les premiers éditeurs font 70 % des ventes, alors que la base en compte plus de 570, dont 435 n'ont publié que 10 jeux ou moins.</p>
+
+          <h3>Gagner par le volume</h3>
+          <p>Le diagramme 10 révèle deux façons d'arriver en haut. La première, c'est la quantité. Electronic Arts a publié 1 351 jeux, mais n'en vend que 0,82 million en moyenne, et son plus gros succès (FIFA 16, 8,5 millions) reste modeste. Ses cinq meilleurs jeux ne font que 4 % de ses ventes. Namco Bandai (932 jeux, 0,27 million par jeu) et THQ (715 jeux, 0,48) suivent le même schéma, à un niveau plus bas.</p>
+
+          <h3>Gagner grâce à quelques gros succès</h3>
+          <p>La seconde, c'est de miser sur quelques titres. Chez Take-Two Interactive, les cinq meilleurs jeux font 22 % des ventes, dont Grand Theft Auto V (21 millions à lui seul). Chez Microsoft Game Studios, qui n'a publié que 189 jeux (le point bleu isolé au-dessus de 1,2 million par jeu), c'est 26 %. Leur moyenne par jeu (0,97 et 1,30 million) dépasse celle d'Electronic Arts, avec beaucoup moins de titres.</p>
+
+          <h3>Nintendo, un cas à part</h3>
+          <p>Nintendo est seul tout en haut du diagramme : 2,54 millions d'unités par jeu en moyenne, presque le double du deuxième, Microsoft Game Studios (1,30). Wii Sports (83 millions) est le jeu le plus vendu de la base, mais il n'explique pas tout : les cinq meilleurs jeux de Nintendo ne font que 12 % de ses ventes. Même un jeu Nintendo « ordinaire » se vend bien, avec une médiane de 0,89 million, contre 0,28 à 0,34 pour Activision, Take-Two ou Sony. À noter : ce sont des corrélations, pas la cause du succès. La force d'un éditeur tient aussi à ses consoles et à ses licences.</p>
+        </div>
+      </section>
+
+      <section id="hits">
+        <h2 class="reveal">7. Les hits : un marché de superstars</h2>
+
+        <p class="reveal">Cette fois, on ne compare plus des groupes mais les jeux entre eux : combien se vendent peu, combien cartonnent. Les ventes sont arrondies au centième de million, et le plus petit score de la base est de 0,01 million, soit 10 000 unités.</p>
+
+        <div class="container-figures">
+          <figure class="reveal" id="figure-distribution-ventes">
+            <div id="chart-sales-distribution"></div>
+            <figcaption>Diagramme 11 : nombre de jeux selon leurs ventes mondiales (en millions d'unités). Les tranches s'élargissent de gauche à droite (échelle logarithmique). Les jeux ayant dépassé 1 million d'unités sont en rouge.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-top-jeux">
+            <div id="chart-top-games"></div>
+            <figcaption>Diagramme 12 : les 10 jeux les plus vendus de la base (ventes mondiales, en millions d'unités), avec leur plateforme.</figcaption>
+          </figure>
+
+          <figure class="reveal" id="figure-boxplot-genres">
+            <div id="chart-sales-boxplot"></div>
+            <figcaption>Diagramme 13 : répartition des ventes par jeu pour chaque genre (boîtes à moustaches, échelle logarithmique). La boîte contient la moitié centrale des jeux, le trait plein est la médiane, le trait en pointillés la moyenne. Les moustaches vont du jeu le moins vendu au jeu le plus vendu du genre.</figcaption>
+          </figure>
+        </div>
+
+        <div id="hits-texte" class="reveal">
+          <h3>La grande majorité des jeux se vendent peu</h3>
+          <p>Le jeu médian a vendu 0,17 million d'unités : la moitié des jeux font moins. 76 % n'atteignent pas 500 000 exemplaires et 87,5 % restent sous le million. Seuls 2 081 jeux (12,5 %) ont dépassé ce cap, et 62 ont franchi les 10 millions.</p>
+
+          <h3>Une toute petite minorité réalise l'essentiel des ventes</h3>
+          <p>Les 1 % de jeux les plus vendus (165 jeux, à partir de 5,46 millions d'unités) font à eux seuls 21 % des ventes. Les 10 % de tête en font 59 %, et les 20 % de tête 75 %. Quelques superstars dominent, et tous les autres se partagent les miettes.</p>
+
+          <h3>Le haut du classement : Nintendo partout</h3>
+          <p>Les dix jeux les plus vendus sont tous signés Nintendo, dont cinq sur Wii. Wii Sports (82,7 millions) fait plus du double du deuxième, Super Mario Bros. (40,2 millions), mais il était fourni avec la console dans la plupart des régions, ce qui gonfle son score. Ces dix jeux, soit 0,06 % de la base, pèsent à eux seuls 4,1 % des ventes totales (369 millions d'unités).</p>
+
+          <h3>Le genre ne suffit pas à expliquer les ventes</h3>
+          <p>Dans le diagramme 13, la médiane de chaque genre reste sous 0,3 million, de 0,28 pour la plateforme à 0,06 pour l'aventure, alors que la moyenne est 2,5 à 3,8 fois plus haute. Ce sont les gros succès qui tirent la moyenne vers le haut, d'où la prudence demandée dans la section 3. Dans chaque genre, le jeu le plus vendu dépasse le jeu médian de 61 à 376 fois. Les boîtes se chevauchent largement : connaître le genre d'un jeu en dit donc peu sur ses ventes, bien moins que le fait d'être, ou non, l'un des rares hits.</p>
+        </div>
+      </section>
+
+      <section id="conclusion">
+        <h2 class="reveal">Conclusion : la réponse à la question</h2>
+
+        <p class="reveal">Alors, qu'est-ce qui fait vendre un jeu vidéo ? D'après ces données, bien moins son genre que son éditeur et la console sur laquelle il sort. Mais ces facteurs n'expliquent qu'une partie des écarts : le marché reste dominé par une poignée de hits, et la base ne dit pas pourquoi ils réussissent.</p>
+
+        <div id="conclusion-points" class="reveal">
+          <h3>Ce qu'il faut retenir</h3>
+          <ol>
+            <li><strong>L'éditeur et la plateforme comptent plus que le genre.</strong> Dix éditeurs font 70 % des ventes, dont 20 % pour Nintendo seul, et la PlayStation 2 pèse 14 %. À l'inverse, la médiane des ventes varie peu d'un genre à l'autre (de 0,06 à 0,28 million), et les boîtes du diagramme 13 se chevauchent.</li>
+            <li><strong>Le moment joue, surtout à travers les consoles.</strong> Chaque console domine une génération puis cède sa place. L'année de sortie seule explique peu les écarts : elle pèse surtout par les consoles de l'époque.</li>
+            <li><strong>La région change ce qui se vend.</strong> L'Amérique du Nord fait 49 % des ventes, et le Japon a ses propres goûts : 27 % de jeux de rôle, contre 7 à 8 % ailleurs.</li>
+            <li><strong>Le succès est très concentré.</strong> Le jeu médian vend 0,17 million d'unités, alors que les 1 % de tête font 21 % des ventes. Aucun facteur seul n'explique plus de 29 % des écarts : le reste tient à ce que la base ne mesure pas.</li>
+          </ol>
+        </div>
+
+        <table id="tableau-recapitulatif" class="reveal">
+          <caption>Facteur et poids dans le succès d'un jeu</caption>
+          <thead>
+            <tr>
+              <th scope="col">Facteur</th>
+              <th scope="col">Ce que montrent les données</th>
+              <th scope="col">Part des écarts de ventes expliquée*</th>
+              <th scope="col">Poids</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Éditeur</th>
+              <td>10 éditeurs font 70 % des ventes, Nintendo seul 20 %</td>
+              <td>29 %</td>
+              <td class="poids poids-fort">Fort</td>
+            </tr>
+            <tr>
+              <th scope="row">Plateforme</th>
+              <td>La PlayStation 2 pèse 14 % des ventes, chaque console a son cycle de vie</td>
+              <td>12 %</td>
+              <td class="poids poids-moyen">Moyen</td>
+            </tr>
+            <tr>
+              <th scope="row">Genre</th>
+              <td>Médianes de 0,06 à 0,28 million d'unités, boîtes qui se chevauchent</td>
+              <td>6 %</td>
+              <td class="poids poids-faible">Faible</td>
+            </tr>
+            <tr>
+              <th scope="row">Année de sortie</th>
+              <td>Pic des ventes en 2008, mais écarts importants au sein de chaque année</td>
+              <td>5 %</td>
+              <td class="poids poids-faible">Faible</td>
+            </tr>
+            <tr>
+              <th scope="row">Région</th>
+              <td>Change les goûts (27 % de jeux de rôle au Japon contre 7 à 8 % ailleurs), pas le poids du jeu en lui-même</td>
+              <td>Non mesurée</td>
+              <td class="poids poids-neutre">Surtout sur le type de jeu</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="note-tableau" class="reveal">* Pour chaque facteur, on compare les ventes des jeux d'un même groupe (même éditeur, même plateforme, même genre, même année), en échelle logarithmique car les ventes sont très inégales. Plus le pourcentage est élevé, plus connaître le facteur aide à deviner les ventes d'un jeu (R² ajusté, calculé séparément pour chaque facteur). Ces pourcentages ne s'additionnent pas, car les facteurs se recoupent : Nintendo publie surtout sur ses propres consoles, par exemple. La colonne « Poids » est notre lecture de ces chiffres.</p>
+
+        <div id="limites" class="reveal">
+          <h3>Les limites de cette analyse</h3>
+          <ul>
+            <li><strong>Des données arrêtées vers 2016</strong> : 2016 est incomplète, et 271 jeux n'ont pas d'année de sortie.</li>
+            <li><strong>Pas de ventes numériques</strong> : téléchargements et jeux mobiles ne sont pas comptés, alors qu'ils ont pris de l'ampleur.</li>
+            <li><strong>Ni budget marketing, ni notes</strong> : la base ne dit rien de ce qui explique le succès d'un jeu en particulier.</li>
+            <li><strong>Des unités, pas un chiffre d'affaires</strong> : un jeu à 70 € et un jeu à 20 € comptent pareil.</li>
+            <li><strong>Des corrélations, pas des causes</strong> : un éditeur ou une console qui vend beaucoup ne fait pas forcément le succès de chacun de ses jeux.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Source des données : <a href="https://www.kaggle.com/code/ghadaalaasayedali/vedio-games-sales/input" target="_blank">Kaggle, <em>Video Game Sales</em></a>.</p>
+    </footer>
+  </body>
+</html>
