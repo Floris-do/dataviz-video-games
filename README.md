@@ -2,7 +2,7 @@
 
 Site web de datavisualisation qui répond à une question : **qu'est-ce qui fait le succès commercial d'un jeu vidéo ?** En faisant défiler la page, on suit une histoire en 7 parties, illustrée par 13 diagrammes interactifs, à partir des ventes de plus de 16 000 jeux (années 1980 jusqu'à environ 2016).
 
-Projet réalisé dans le cadre de la SAE303.
+Projet réalisé dans le cadre d'un projet SAE en BUT MMI.
 
 **Site en ligne : https://floris-do.github.io/dataviz-video-games/**
 
