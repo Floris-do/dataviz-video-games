@@ -1,42 +1,76 @@
-# Qu'est ce qui fait vendre un jeu-vidéo ?
+# Qu'est-ce qui fait vendre un jeu vidéo ?
 
-## 1. Introduction : la question et les données
-- Texte : la question posée, d’où viennent les données, la période couverte (les années 1980 jusqu’à environ 2016), ce que signifie « vente » (millions d’unités, pas de chiffre d’affaires).
-- Visuel : 3 ou 4 chiffres clés en grand (nombre de jeux, total des ventes mondiales, nombre de plateformes, nombre d’éditeurs).
-- Mention à prévoir : la colonne Year contient des valeurs manquantes et les dernières années sont incomplètes. Il faut l’indiquer en note de méthode.
+Site web de datavisualisation qui répond à une question : **qu'est-ce qui fait le succès commercial d'un jeu vidéo ?** En faisant défiler la page, on suit une histoire en 7 parties, illustrée par 13 diagrammes interactifs, à partir des ventes de plus de 16 000 jeux (années 1980 jusqu'à environ 2016).
 
-## 2. L’évolution du marché dans le temps
-- Diagramme 1 : courbe des ventes mondiales par année de sortie.
-- Diagramme 2 : barres du nombre de jeux sortis par année.
-- Texte : la croissance, le pic (vers la fin des années 2000), puis le déclin apparent. Ce déclin vient en partie du fait que les données sont incomplètes, et non seulement d’un effondrement du marché.
+Projet réalisé dans le cadre de la SAE303.
 
-## 3. Les genres : lesquels vendent le plus ?
-- Diagramme 3 : barres horizontales des ventes totales par genre, triées.
-- Diagramme 4 : barres de la vente moyenne par jeu et par genre.
-- Texte : comparer volume total et rentabilité moyenne. Un genre très représenté (Action) n’est pas forcément celui où chaque jeu se vend le mieux (Platform, Shooter).
+**Site en ligne : https://floris-do.github.io/dataviz-video-games/**
 
-## 4. Les plateformes : l’effet console
-- Diagramme 5 : barres des ventes par plateforme (top 10 à 15).
-- Diagramme 6 : aires empilées des ventes par année, par grande plateforme, pour montrer les cycles de vie (PS2, Wii, DS, PS3, etc.).
-- Texte : une console domine une génération, puis laisse la place à la suivante. Le succès d’un jeu dépend aussi du moment et de la console sur laquelle il sort.
+## Contenu du site
 
-## 5. Les régions : on ne joue pas partout pareil
-- Diagramme 7 : barres empilées ou camembert de la part de ventes par région (NA, EU, JP, Autres).
-- Diagramme 8 : carte de chaleur (heatmap) genre × région.
-- Texte : l’Amérique du Nord pèse le plus, tandis que le Japon a ses propres goûts (les RPG y sont proportionnellement bien plus forts, les jeux de tir bien moins).
+1. Introduction : la question, les données et les chiffres clés
+2. L'évolution du marché dans le temps
+3. Les genres : lesquels vendent le plus ?
+4. Les plateformes : l'effet console
+5. Les régions : on ne joue pas partout pareil
+6. Les éditeurs : le poids des grands noms
+7. Les hits : un marché de superstars
+8. Conclusion et limites de l'analyse
 
-## 6. Les éditeurs : le poids des grands noms
-- Diagramme 9 : barres des 10 premiers éditeurs par ventes totales.
-- Diagramme 10 : nuage de points « nombre de jeux publiés » vs « ventes moyennes par jeu ».
-- Texte : distinguer les éditeurs qui gagnent par le volume de ceux qui gagnent grâce à quelques gros succès.
+## Données
 
-## 7. Les hits : un marché de superstars
-- Diagramme 11 : histogramme (échelle logarithmique) de la distribution des ventes par jeu.
-- Diagramme 12 : tableau ou barres du top 10 des jeux.
-- Diagramme 13 : boîtes à moustaches (boxplot) des ventes par genre.
-- Texte : l’immense majorité des jeux vendent très peu, et une toute petite minorité réalise la plus grande partie des ventes.
+- **Jeu de données** : *Video Game Sales* (`vgsales.csv`), publié sur [Kaggle](https://www.kaggle.com/), 16 598 jeux, 11 colonnes (nom, plateforme, année, genre, éditeur, ventes par région).
+- **Origine** : ventes collectées à partir du site VGChartz.
+- **Unité** : millions d'unités vendues (pas de chiffre d'affaires).
+- **Limites** : certaines années sont manquantes, les dernières années sont incomplètes, et les ventes numériques ne sont pas comptées.
 
-## Conclusion : la réponse à la question
-- Texte : une synthèse en 3 ou 4 points (par exemple : le genre compte moins que l’éditeur, la plateforme et le timing ; la région change les préférences ; le succès est très concentré sur quelques titres).
-- Visuel : un petit tableau récapitulatif « facteur → poids dans le succès ».
-- À ajouter : les limites (données arrêtées vers 2016, pas de ventes numériques ni de budget marketing).
+Le fichier est placé tel quel dans `base/vgsales.csv`.
+
+## Technologies
+
+- HTML, CSS et JavaScript (modules ES), sans framework
+- [Plotly.js](https://plotly.com/javascript/) 2.35.2 pour les diagrammes
+- [D3.js](https://d3js.org/) 7.9.0 pour le chargement et le traitement des données
+- Polices Bricolage Grotesque et Source Serif 4 (hébergées dans `fonts/`)
+
+Plotly et D3 sont chargés depuis des CDN : une connexion internet est nécessaire.
+
+## Structure du projet
+
+```
+.
+├── index.html            Page unique du site
+├── css/style.css         Styles
+├── fonts/                Polices (woff2)
+├── base/vgsales.csv      Données
+└── js/
+    ├── script.js         Point d'entrée
+    ├── bigViewDiag.js    Affichage agrandi des diagrammes
+    ├── utils.js          Fonctions utilitaires
+    ├── config/           Configuration (chemin des données, etc.)
+    ├── data/loadData.js  Chargement et nettoyage du CSV
+    └── diagrammes/       Un fichier par diagramme (diag1 à diag13)
+```
+
+## Lancer le site en local
+
+Le site charge le CSV avec JavaScript : ouvrir `index.html` par double-clic ne fonctionne pas. Il faut le servir avec un petit serveur local.
+
+```bash
+git clone https://github.com/Floris-do/dataviz-video-games.git
+cd dataviz-video-games
+python -m http.server 8000
+```
+
+Puis ouvrir http://localhost:8000 dans un navigateur.
+
+## Licences et crédits
+
+- **Code** : à compléter (par exemple licence MIT, voir le fichier `LICENSE`).
+- **Données** : *Video Game Sales*, publié sur Kaggle, collecté à partir de VGChartz. Les conditions d'utilisation sont celles indiquées sur la page du jeu de données.
+- **Polices** : Bricolage Grotesque et Source Serif 4, distribuées sous licence SIL Open Font License 1.1 (à vérifier sur leur page).
+- **Bibliothèques** : Plotly.js (licence MIT), D3.js (licence ISC).
+
+## Auteur
+
+Floris Doreau, [@Floris-do](https://github.com/Floris-do)
