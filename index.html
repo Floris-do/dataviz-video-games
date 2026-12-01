@@ -15,8 +15,16 @@
     <script type="module" src="js/bigViewDiag.js"></script>
   </head>
   <body>
-    <nav id="navigation" aria-label="Sommaire">
-      <ul>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a class="nav-logo" href="#accueil">Dataviz</a>
+
+      <button class="menu-mobile" type="button" command="show-modal" commandfor="menu-dialog" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-desktop">
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#evolution-marche">Évolution</a></li>
         <li><a href="#genres">Genres</a></li>
@@ -27,6 +35,24 @@
         <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </nav>
+
+    <dialog id="menu-dialog" class="menu-dialog">
+      <div class="menu-dialog-header">
+        <span>Navigation</span>
+        <button type="button" command="close" commandfor="menu-dialog" aria-label="Fermer le menu">×</button>
+      </div>
+
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#evolution-marche">Évolution</a></li>
+        <li><a href="#genres">Genres</a></li>
+        <li><a href="#plateformes">Plateformes</a></li>
+        <li><a href="#regions">Régions</a></li>
+        <li><a href="#editeurs">Éditeurs</a></li>
+        <li><a href="#hits">Hits</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </dialog>
 
     <header id="accueil">
       <h1>Qu'est-ce qui fait vendre un jeu vidéo ?</h1>
