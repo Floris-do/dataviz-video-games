@@ -71,6 +71,7 @@ Puis ouvrir http://localhost:8000 dans un navigateur.
 - **Polices** : Bricolage Grotesque et Source Serif 4, distribuées sous licence SIL Open Font License 1.1 (à vérifier sur leur page).
 - **Bibliothèques** : Plotly.js (licence MIT), D3.js (licence ISC).
 
-## Auteur
+## Auteurs
 
-Floris Doreau, [@Floris-do](https://github.com/Floris-do)
+- Floris Doreau, [@Floris-do](https://github.com/Floris-do)
+- Enzo Morgand, [@enzomorgand1-collab](https://github.com/enzomorgand1-collab)
