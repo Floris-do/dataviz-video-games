@@ -19,12 +19,19 @@ Projet réalisé dans le cadre d'un projet SAE en BUT MMI.
 
 ## Données
 
-- **Jeu de données** : *Video Game Sales* (`vgsales.csv`), publié sur [Kaggle](https://www.kaggle.com/), 16 598 jeux, 11 colonnes (nom, plateforme, année, genre, éditeur, ventes par région).
-- **Origine** : ventes collectées à partir du site VGChartz.
-- **Unité** : millions d'unités vendues (pas de chiffre d'affaires).
-- **Limites** : certaines années sont manquantes, les dernières années sont incomplètes, et les ventes numériques ne sont pas comptées.
+Le projet utilise le jeu de données **Video Game Sales** (`vgsales.csv`).
 
-Le fichier est placé tel quel dans `base/vgsales.csv`.
+- **Contributeur Kaggle** : Gregory Smith
+- **Source** : [Video Game Sales – Kaggle](https://www.kaggle.com/datasets/gregorut/videogamesales)
+- **Origine des données** : données de ventes collectées à partir du site VGChartz.
+- **Contenu** : 16 598 jeux et 11 colonnes (nom, plateforme, année, genre, éditeur et ventes par région).
+- **Unité** : millions d'unités vendues (et non chiffre d'affaires).
+
+Le fichier CSV nous a été fourni dans le cadre du projet et est conservé tel quel dans `base/vgsales.csv`.
+
+**Crédit des données :** Gregory Smith, *Video Game Sales*, publié sur Kaggle. Source originale des données : VGChartz.
+
+**Limites du jeu de données :** certaines années sont manquantes, les dernières années sont incomplètes et les ventes numériques ne sont pas comptabilisées.
 
 ## Technologies
 
@@ -66,10 +73,10 @@ Puis ouvrir http://localhost:8000 dans un navigateur.
 
 ## Licences et crédits
 
-- **Code** : à compléter (par exemple licence MIT, voir le fichier `LICENSE`).
-- **Données** : *Video Game Sales*, publié sur Kaggle, collecté à partir de VGChartz. Les conditions d'utilisation sont celles indiquées sur la page du jeu de données.
-- **Polices** : Bricolage Grotesque et Source Serif 4, distribuées sous licence SIL Open Font License 1.1 (à vérifier sur leur page).
-- **Bibliothèques** : Plotly.js (licence MIT), D3.js (licence ISC).
+- **Code source** : projet réalisé par Floris Doreau et Enzo Morgand. Aucune licence de réutilisation spécifique n'est actuellement attribuée au code du projet.
+- **Données** : *Video Game Sales*, publié par Gregory Smith sur [Kaggle](https://www.kaggle.com/datasets/gregorut/videogamesales). Données originales collectées à partir de VGChartz. Le statut des droits de redistribution du jeu de données n'a pas été confirmé.
+- **Polices** : Bricolage Grotesque et Source Serif 4, distribuées sous licence SIL Open Font License 1.1. Les fichiers de licence correspondants sont conservés dans les dossiers des polices.
+- **Bibliothèques** : Plotly.js 2.35.2 (licence MIT) et D3.js 7.9.0 (licence ISC).
 
 ## Auteurs
 
